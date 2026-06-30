@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart DocuGen AI</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden; 
+            background-color: #f4f4f4; 
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVBAR (PREMIUM, BIG & ANIMATED) --- */
+        /* --- ULTRA PREMIUM FLOATING NAVBAR --- */
+        header { 
+            position: fixed; /* Hawa mein tairne ke liye */
+            top: 25px; 
+            left: 0; 
+            right: 0; 
+            z-index: 1000; 
+            display: flex; 
+            justify-content: center; /* Center mein lane ke liye */
+            padding: 0 20px;
+            pointer-events: none; /* Taki background click ho sake */
+        }
+        
+        .navbar { 
+            pointer-events: auto;
+            background: rgba(255, 255, 255, 0.75); /* Deep Glassmorphism */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 100%; 
+            max-width: 1200px; /* Bada aur center aligned */
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 12px 25px 12px 30px; 
+            border-radius: 50px; /* Premium Pill Shape */
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links { list-style: none; display: flex; gap: 8px; align-items: center; margin: 0; }
+        .nav-links li { position: relative; } 
+        
+        .nav-links li a { 
+            text-decoration: none; color: #444; font-weight: 600; font-size: 14px; 
+            text-transform: capitalize; padding: 10px 20px; display: block; 
+            border-radius: 30px; transition: all 0.3s ease;
+        }
+        
+        /* Premium Hover Effect (Pill Background insted of underline) */
+        .nav-links li a:hover, .nav-links li a.active { 
+            background: rgba(0, 136, 204, 0.1); 
+            color: #0088cc; 
+        }
+
+        /* Navbar ke andar ka CTA Button */
+        .nav-cta-btn {
+            background: #222 !important;
+            color: #fff !important;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            font-weight: 700 !important;
+        }
+        .nav-cta-btn:hover {
+            background: #0088cc !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);
+        }
+
+        /* Dropdown Menu Styling Update */
+        .dropdown-menu {
+            display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); list-style: none; min-width: 160px;
+            border-radius: 15px; overflow: hidden; padding: 10px 0; z-index: 100; margin-top: 15px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; animation: dropIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .dropdown-menu li a { padding: 10px 25px; font-size: 14px; color: #555; background: transparent !important; }
+        .dropdown-menu li a:hover { color: #0088cc; padding-left: 30px; }
+        
+        @keyframes dropIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+        /* --- HERO SECTION UPDATE (Taki background poora full screen ho) --- */
+        .hero { 
+            position: relative; 
+            height: 100vh; /* Changed from calc to 100vh for floating effect */
+            background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1920&auto=format&fit=crop');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 0% 25%; 
+        }
+        
+        .hero-dark-cut { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 50%; 
+            height: 100%; 
+            background: #1a1a1a; 
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); 
+            display: flex; 
+            align-items: center; 
+            box-shadow: 10px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-content { padding-left: 12%; width: 95%; color: #ffffff; }
+        .hero-content h1 { font-size: 46px; font-weight: 700; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .hero-content h1 span { color: #0088cc; }
+        .hero-content p { color: #b0b0b0; font-size: 15px; line-height: 1.8; margin-bottom: 35px; max-width: 500px; }
+
+        /* Buttons */
+        .btn { text-decoration: none; padding: 12px 30px; font-weight: 600; font-size: 14px; text-transform: uppercase; border: 2px solid #0088cc; display: inline-block; transition: 0.3s; cursor: pointer; border-radius: 4px;}
+        .btn-primary { background: #0088cc; color: #fff; margin-right: 15px; box-shadow: 0 4px 15px rgba(0,136,204,0.3); }
+        .btn-primary:hover { background: transparent; color: #0088cc; }
+        .btn-outline { background: transparent; color: #0088cc; }
+        .btn-outline:hover { background: #0088cc; color: #fff; }
+
+        /* --- HOW IT WORKS SECTION --- */
+        .how-it-works-section { padding: 80px 10%; background: #fcfcfc; text-align: center; }
+        .how-it-works-section h2 { font-size: 36px; margin-bottom: 50px; color: #222; text-transform: uppercase; }
+        .how-it-works-section h2 span { color: #0088cc; }
+        
+        .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        
+        .step-card { 
+            background: #ffffff; 
+            padding: 40px 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .step-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 40px rgba(0,136,204,0.15);
+            border-bottom: 4px solid #0088cc; 
+        }
+        .step-icon { 
+            width: 70px; height: 70px; 
+            background: rgba(0, 136, 204, 0.1); 
+            color: #0088cc; 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 30px; margin: 0 auto 25px auto; 
+        }
+        .step-card h3 { font-size: 20px; color: #222; margin-bottom: 15px; }
+        .step-card p { font-size: 15px; color: #666; line-height: 1.7; }
+
+        /* --- PREMIUM UPLOAD WIDGET SECTION --- */
+        .upload-section { padding: 60px 10%; background: #ffffff; display: none; justify-content: center; }
+        .upload-container { 
+            background: #fff; 
+            width: 100%; 
+            max-width: 800px; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); 
+            border: 1px solid #eee;
+        }
+        .upload-container h3 { text-align: center; font-size: 24px; color: #222; margin-bottom: 30px; }
+        
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; font-weight: 600; color: #444; margin-bottom: 8px; font-size: 14px; }
+        input[type="text"], input[type="file"] { 
+            width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; transition: 0.3s; font-family: 'Poppins', sans-serif;
+        }
+        input[type="text"]:focus, input[type="file"]:focus { border-color: #0088cc; box-shadow: 0 0 8px rgba(0,136,204,0.2); }
+        
+        .submit-btn { 
+            background-color: #0088cc; color: white; padding: 15px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; width: 100%; transition: 0.3s; font-family: 'Poppins', sans-serif;
+        }
+        .submit-btn:hover { background-color: #006699; transform: translateY(-2px); }
+        
+        .output-box { margin-top: 30px; padding: 25px; background-color: #f8f9fa; border-left: 5px solid #0088cc; border-radius: 0 8px 8px 0; }
+        #loader { font-weight: 600; color: #0088cc; margin-top: 15px; text-align: center; display: none; }
+        
+        .download-btn { background-color: #222; margin-top: 20px; display: inline-block; text-align: center; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: none; transition: 0.3s;}
+        .download-btn:hover { background-color: #444; }
+
+        /* --- ABOUT SECTION --- */
+        .about-section { padding: 80px 10%; background: #fcfcfc; text-align: center; }
+        .about-section h2 { font-size: 36px; margin-bottom: 20px; color: #222; text-transform: uppercase; }
+        .about-section h2 span { color: #0088cc; }
+        .about-card { background: #ffffff; padding: 50px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left; max-width: 900px; margin: 0 auto; border-top: 5px solid #0088cc; }
+        .about-card p { font-size: 16px; color: #555; line-height: 1.8; margin-bottom: 15px; }
+
+        /* --- PREMIUM ANIMATED CTA BUTTON --- */
+        .cta-container { text-align: center; margin-top: 60px; margin-bottom: 20px; }
+        
+        .premium-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0088cc, #004466);
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(0, 136, 204, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            animation: pulseGlow 2s infinite; /* Animation applied */
+        }
+        
+        .premium-cta-btn i { margin-left: 12px; font-size: 22px; transition: transform 0.3s ease; }
+        
+        .premium-cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 136, 204, 0.6);
+            color: #fff;
+        }
+        
+        .premium-cta-btn:hover i { transform: translateX(8px); /* Hover par arrow aage jayega */ }
+
+        /* Keyframes for the glowing pulse animation */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 136, 204, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 136, 204, 0); }
+        }
+
+        /* --- SMART PRINT LOGIC --- */
+        @media print {
+            body * { visibility: hidden; }
+            #generatedContent, #generatedContent * { visibility: visible; }
+            #generatedContent { position: absolute; left: 0; top: 0; width: 100%; padding: 0; margin: 0; border: none; background-color: white; }
+            .download-btn { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Navigation -->
+    <!-- Main Navigation -->
+    <header>
+        <div class="navbar">
+            <!-- Logo Section -->
+            <a href="/" class="logo" style="border: none; box-shadow: none; padding: 0; background: transparent; display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                <div style="background: linear-gradient(135deg, #0088cc, #004466); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <span style="font-size: 24px; font-weight: 800; color: #1a1a1a; line-height: 1; letter-spacing: -0.5px;">
+                        SMART<span style="color: #0088cc;">.</span>
+                    </span>
+                    <span style="font-size: 9px; font-weight: 700; color: #777; letter-spacing: 1px; margin-top: 3px;">
+                        DOCUGEN <span style="background: #0088cc; color: white; padding: 2px 5px; border-radius: 3px; margin-left: 2px;">AI</span>
+                    </span>
+                </div>
+            </a>
+            
+            <!-- Links Section -->
+            <ul class="nav-links">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="#how-it-works">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li class="dropdown">
+                    <a href="#">Account <i class="fa-solid fa-angle-down" style="font-size: 10px; margin-left: 3px;"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/login">Sign In</a></li>
+                        <li><a href="/signup">Sign Up</a></li>
+                    </ul>
+                </li>
+                <!-- Navbar Premium CTA -->
+                <li><a href="/signup" class="nav-cta-btn">Get Started</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-dark-cut">
+            <div class="hero-content">
+                <h1>Generate <span>The Perfect</span><br>Document Solutions</h1>
+                <p>Welcome to Smart DocuGen AI. Upload your resumes, projects, or any text file, and let our advanced LLaMA-3 AI transform and format it flawlessly within seconds.</p>
+                <a href="/signup" class="btn btn-primary">START GENERATING</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section">
+        <h2>How It <span>Works</span></h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3>1. Upload Document</h3>
+                <p>Simply upload your existing reference document (Resume, Project Report, or Invoice) in .docx format.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-keyboard"></i></div>
+                <h3>2. Give Instructions</h3>
+                <p>Type a simple prompt telling the AI what to change (e.g., "Convert this DevOps resume to Data Analyst").</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-file-arrow-down"></i></div>
+                <h3>3. Download Result</h3>
+                <p>Our LLaMA-3 engine intelligently rewrites the content while preserving your exact original formatting.</p>
+            </div>
+        </div>
+
+        <!-- PREMIUM ANIMATED BUTTON -->
+        <div class="cta-container">
+            <a href="/signup" class="premium-cta-btn">
+                GET STARTED NOW <i class="fa-solid fa-rocket"></i>
+            </a>
+        </div>
+
+
+
+    </section>
+
+    <!-- Upload Tool Section -->
+    <section id="upload-tool" class="upload-section">
+        <div class="upload-container">
+            <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: #0088cc;"></i> AI Document Generator</h3>
+            
+            <!-- Replace this form action with your actual Flask endpoint -->
+            <form action="/signup" method="POST">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <!-- name="fullname" add kiya -->
+                    <input type="text" name="fullname" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <!-- name="email" add kiya -->
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <!-- name="password" add kiya -->
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">Register</button>
+            </form>
+
+            <div id="loader"><i class="fa-solid fa-circle-notch fa-spin"></i> AI is processing your document...</div>
+
+            <!-- This output box will be used by your backend to show results -->
+            <!-- <div class="output-box" id="generatedContent">
+                <p>Output will appear here...</p>
+                <a href="#" class="download-btn"><i class="fa-solid fa-download"></i> Download Modified File</a>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Project Details / About Us Section -->
+    <section id="about" class="about-section">
+        <h2>About <span>Smart DocuGen AI</span></h2>
+        <div class="about-card">
+            <p style="font-size: 18px; color: #222; font-weight: 700; margin-bottom: 15px;">
+                Revolutionizing Document Formatting with Artificial Intelligence
+            </p>
+            <p><strong>Smart DocuGen AI</strong> is an advanced, automated document transformation platform. It leverages cutting-edge Large Language Models (LLaMA-3) to intelligently analyze, adapt, and rewrite text while strictly preserving the original document's formatting, layout, and structure.</p>
+            
+            <div style="margin-top: 30px;">
+                <p style="font-weight: 700; color: #222; margin-bottom: 15px; text-transform: uppercase; font-size: 14px;">Core Capabilities</p>
+                <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; list-style: none;">
+                    <li style="color: #555;"><i class="fa-solid fa-brain" style="color:#0088cc; width: 20px;"></i> Context-Aware Mapping</li>
+                    <li style="color: #555;"><i class="fa-solid fa-file-word" style="color:#0088cc; width: 20px;"></i> Strict Run-Level Fixes</li>
+                    <li style="color: #555;"><i class="fa-solid fa-bolt" style="color:#0088cc; width: 20px;"></i> Fast Generation</li>
+                    <li style="color: #555;"><i class="fa-solid fa-wand-magic-sparkles" style="color:#0088cc; width: 20px;"></i> Single-Keyword Adaptation</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid #e0e0e0; padding-top: 20px;">
+                <p style="font-weight: 700; color: #222; margin-bottom: 10px; text-transform: uppercase; font-size: 14px;">Technology Stack</p>
+                <p style="font-size: 15px; color: #555;">
+                    <i class="fa-brands fa-python" style="color: #0088cc;"></i> Python & Flask &nbsp; &bull; &nbsp; 
+                    <i class="fa-solid fa-microchip" style="color: #0088cc;"></i> Groq API (LLaMA-3) &nbsp; &bull; &nbsp; 
+                    <i class="fa-solid fa-code" style="color: #0088cc;"></i> Python-docx Engine
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script to reveal the Document Generator -->
+    
+</body>
+</html>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    padding: 20px;
+}
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* --- HOW IT WORKS SECTION --- */
+        .how-it-works-section { padding: 80px 10%; background: #fcfcfc; text-align: center; }
+        .how-it-works-section h2 { font-size: 36px; margin-bottom: 50px; color: #222; text-transform: uppercase; }
+        .how-it-works-section h2 span { color: #0088cc; }
+        
+        .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        
+        .step-card { 
+            background: #ffffff; 
+            padding: 40px 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+        .step-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 40px rgba(0,136,204,0.15);
+            border-bottom: 4px solid #0088cc; /* Premium hover highlight */
+        }
+        .step-icon { 
+            width: 70px; height: 70px; 
+            background: rgba(0, 136, 204, 0.1); 
+            color: #0088cc; 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 30px; margin: 0 auto 25px auto; 
+        }
+        .step-card h3 { font-size: 20px; color: #222; margin-bottom: 15px; }
+        .step-card p { font-size: 15px; color: #666; line-height: 1.7; }
+
+.form-group {
+    margin-bottom: 20px;
+}
+input[type="text"], input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover { background-color: #45a049; }
+.download-btn { background-color: #008CBA; margin-top: 15px; }
+.output-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-left: 5px solid #4CAF50;
+}
+#loader { font-weight: bold; color: #ff9800; margin-top: 15px; }
+
+/* --- SMART PRINT LOGIC --- */
+@media print {
+    /* First, hide the entire page */
+    body * {
+        visibility: hidden;
+    }
+    /* Then, show only the result section */
+    #generatedContent, #generatedContent * {
+        visibility: visible;
+    }
+    /* Set the result strictly to the top-left so the PDF comes out perfect */
+    #generatedContent {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background-color: white;
+    }
+    /* Hide the 'Print' button on the printed page */
+    .download-btn {
+        display: none !important;
+    }
+}
+
+/* AI Generated Content Styling */
+#generatedContent h1, #generatedContent h2 { color: #2c3e50; margin-bottom: 10px; }
+#generatedContent ul { line-height: 1.6; margin-bottom: 15px; }
+#generatedContent p { font-size: 16px; }
+

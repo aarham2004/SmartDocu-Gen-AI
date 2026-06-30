@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace - Smart DocuGen AI</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Premium Font used by top startups -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            /* Ultra premium soft mesh background */
+            background-color: #fafcff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 50%);
+            color: #0f172a; min-height: 100vh; display: flex; flex-direction: column;
+        }
+
+        /* --- FLOATING PILL HEADER --- */
+        .header-container { padding: 20px 20px 0; position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; }
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            width: 100%; max-width: 1200px; padding: 12px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-radius: 100px; /* Pill Shape */
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03), inset 0 0 0 1px rgba(255,255,255,0.5);
+        }
+        .logo { font-size: 20px; font-weight: 800; color: #0f172a; text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: -0.5px;}
+        .logo i { color: #2563eb; font-size: 24px; }
+        
+        .user-profile { display: flex; align-items: center; gap: 16px; }
+        .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: #334155;}
+        /* Dynamic Initials Avatar */
+        .user-avatar { 
+            width: 34px; height: 34px; border-radius: 50%; 
+            background: linear-gradient(135deg, #2563eb, #7c3aed); 
+            color: white; display: flex; align-items: center; justify-content: center; 
+            font-size: 14px; font-weight: 700; box-shadow: 0 4px 10px rgba(107, 129, 176, 0.3); 
+        }
+        .logout-btn {
+            padding: 8px 18px; background: #fff; color: #475569; border: 1px solid #e2e8f0;
+            border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s;
+        }
+        .logout-btn:hover { background: #fee2e2; color: #ef4444; border-color: #fca5a5; }
+
+        /* --- MAIN WORKSPACE --- */
+        .workspace { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; position: relative; }
+
+        .generator-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            width: 100%; max-width: 720px; padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.02);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative; overflow: hidden;
+        }
+        /* Top Gradient Accent Line */
+        .generator-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+        }
+
+        .generator-card h2 {
+            text-align: center; font-size: 28px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .generator-card p.subtitle { text-align: center; color: #64748b; font-size: 15px; margin-bottom: 40px; font-weight: 500;}
+
+        .form-group { margin-bottom: 28px; }
+        .form-group label { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #334155; margin-bottom: 12px; font-size: 14px; }
+        .form-group label i { color: #8b5cf6; }
+
+        /* --- MAGIC DROPZONE --- */
+        .dropzone {
+            border: 2px dashed #cbd5e1; border-radius: 16px; padding: 40px 20px;
+            text-align: center; background: rgba(248, 250, 252, 0.6); cursor: pointer; transition: all 0.3s ease; position: relative;
+        }
+        .dropzone:hover { border-color: #8b5cf6; transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.1); background: #fff;}
+        .dropzone i { font-size: 40px; color: #94a3b8; margin-bottom: 16px; transition: 0.3s; }
+        .dropzone:hover i { color: #8b5cf6; transform: scale(1.1); }
+        .dropzone .upload-text { font-size: 15px; color: #334155; font-weight: 500; margin-bottom: 6px; }
+        .dropzone .upload-text span { color: #8b5cf6; font-weight: 600; }
+        .dropzone .upload-hint { font-size: 13px; color: #64748b; }
+
+        #file-upload { display: none; }
+        #file-name-display {
+            margin-top: 16px; font-size: 14px; font-weight: 600; color: #059669;
+            display: none; align-items: center; justify-content: center; gap: 8px;
+            background: #dcfce7; padding: 10px; border-radius: 12px; border: 1px solid #bbf7d0;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- PREMIUM PROMPT TEXTAREA --- */
+        textarea {
+            width: 100%; padding: 18px; border: 1px solid #e2e8f0; border-radius: 14px;
+            font-size: 15px; outline: none; transition: all 0.3s; resize: none;
+            background: #fff; color: #0f172a; line-height: 1.6; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        textarea:focus { border-color: #8b5cf6; box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15); }
+
+        /* --- GLOWING SHIMMER ACTION BUTTON --- */
+        .btn-generate {
+            background: #0f172a; color: white; padding: 18px 20px;
+            border: none; border-radius: 14px; cursor: pointer; font-size: 16px; font-weight: 700;
+            width: 100%; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px;
+            box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.4); position: relative; overflow: hidden;
+        }
+        .btn-generate::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s;
+        }
+        .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 15px 25px -5px rgba(15, 23, 42, 0.5); background: #1e293b; }
+        .btn-generate:hover::before { left: 100%; transition: all 0.5s ease-in-out; }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Premium Header -->
+    <div class="header-container">
+        <div class="dashboard-header">
+            <a href="/" class="logo" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                <div style="background: linear-gradient(135deg, #2563eb, #7c3aed); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; box-shadow: 0 8px 16px rgba(37,99,235,0.25);">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <span style="font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -0.5px;">
+                        SMART<span style="color: #2563eb;">.</span>
+                    </span>
+                    <span style="font-size: 9px; font-weight: 800; color: #64748b; letter-spacing: 1.5px; margin-top: 4px; text-transform: uppercase;">
+                        DocuGen <span style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: white; padding: 2px 5px; border-radius: 4px; margin-left: 2px;">AI</span>
+                    </span>
+                </div>
+            </div>
+        </a>
+            <div class="user-profile">
+                <div class="user-info">
+                    
+                    <div class="user-avatar">{{ username[0] | upper }}</div>
+                    {{ username }}
+                </div>
+                <a href="/logout" class="logout-btn">Log Out</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+        <div class="generator-card">
+            <h2><i class="fa-solid fa-wand-magic-sparkles" style="color: #8b5cf6; font-size: 24px; margin-right: 5px;"></i> SMART DOCUMENT GENERATION</h2>
+            <p class="subtitle">Upload your base document and let LLaMA-3 do the heavy lifting.</p>
+            
+            <form action="/generate" method="POST" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label><i class="fa-regular fa-file-lines"></i> Reference Document</label>
+                    <label for="file-upload" class="dropzone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <div class="upload-text"><span>Click to browse</span> or drag document here</div>
+                        <div class="upload-hint">Supports .docx, .pdf (Max 10MB)</div>
+                        <input type="file" name="file" id="file-upload" required>
+                    </label>
+                    <div id="file-name-display"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fa-solid fa-terminal"></i> AI Transformation Instructions</label>
+                    <textarea name="task" rows="3" placeholder="e.g., 'Analyze this DevOps resume and rewrite all bullet points to focus exclusively on Data Analytics, keeping a professional tone...'" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-generate">Generate Document <i class="fa-solid fa-bolt"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        
+        document.getElementById('file-upload').addEventListener('change', function(e) {
+            var fileName = e.target.files[0].name;
+            var display = document.getElementById('file-name-display');
+            display.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + fileName + ' attached successfully.';
+            display.style.display = 'flex';
+        });
+
+        
+        document.querySelector('form').addEventListener('submit', async function(e) {
+            e.preventDefault(); 
+            const form = e.target;
+            const formData = new FormData(form);
+            const btn = document.querySelector('.btn-generate');
+            const originalBtnText = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> AI is processing...';
+            btn.style.background = '#475569'; 
+            btn.style.pointerEvents = 'none';
+
+            try {
+                const response = await fetch('/generate', { method: 'POST', body: formData });
+                const data = await response.json(); 
+
+                if (data.error) {
+                    alert("Error: " + data.error);
+                    btn.innerHTML = originalBtnText; 
+                    btn.style.background = ''; 
+                    btn.style.pointerEvents = 'auto';
+                } else {
+                    document.querySelector('.generator-card').innerHTML = data.generated_html;
+                }
+            } catch (error) {
+                alert("Something went wrong with the connection!");
+                btn.innerHTML = originalBtnText;
+                btn.style.background = '';
+                btn.style.pointerEvents = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

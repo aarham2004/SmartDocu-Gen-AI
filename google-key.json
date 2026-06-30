@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "smartdocugen",
+  "private_key_id": "3eee6f194c2b7c931add9eef2a4d2c9df3f12545",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDea+RMGw5ewlee\njW9QP4U1rBTOIdgWv3mPkm0mb+WxyXIktQqLK4IGdFzCk4wzBZAts25NqCIsbbOR\nUsGbb0j/drPlbe3P/PkDbNs8CupqyeT2+W+rfEAtOtpg8ItnjxEy1afCXRev+kUX\n03bfKFUY4Y5Gj3Pr6btVqHiN9Yr3FiqVtP9cKudPHppgDX8QCTCdd8MZ3lV073mQ\nGo0Is1P8acw0EjJbx+kMO/LuLHTGg5J6gc+REUC0pnDnsNjq6ZF7bnq2LileT+CA\nhpP84oGzT4iwNXpbOZdULewZG20QB4ErEaxIrv7b4XHu9G0AljLNcePOgmC0JeKd\nla5bLCWrAgMBAAECggEAG/AhdQ3Q+EYhC2FoogPYj61Vz66gnfrfIhGadEGJ8JMF\nK2cyM9j7NCRZonc2HRKN0a/AIzEDWeFNtOtYNlX8LVqTrjXosT9tZ+i8gQY9+7vw\nbrVWOYwZ45SI6bRNTmzCFEiSEe/vkcM1+pAtVkqSpdVvMZ3DSdbKGTBYNDyrf+2k\n6WC91qhM9GdOVKEf3wToxZAlswucRHY9CAcyKWOwC3ymzU0EhrxLcZxerY98LTY0\nMOpEDY7tdFyCvnx59oMCX3HhMEK2IALZdKA+Dx8jdlLRIHvcZ2IyfL44onObrLWj\n6YOMtVDHE88GQbysf4qIcYWTjLpi2r4T/5rBmDNlgQKBgQDvMb3rYojr8YlO97H0\nlkkNEXZJU1owQC0BrdA+5GBWLSKt47nYDUDetvSIaJpnrcgbJhIN+hywektpzC/f\n/abfy+H7PBeQOZ2y+oD6k12a5kT3Mn1X759NrFoaCZn+cZxISnpgjzb/59RZ5ail\ng7De+9aY3tpSsrOWuwO8f3yrQwKBgQDuDHc6DtZc/erKqc4XSJdYNmUjGVIpLzVc\nUpwWZVLyZCdzliKO7rg7aLCkrW7rHaJLki7q5Lt/dQH9j3ZCuRwa2HdU3jo5hnA0\nQc1KUXlgiS0qo+CI0aXsJTFyAjAjOh4UVQoKhA7fNwiNMMMAk9BuEFywnh59TUwF\nzLc5qkVReQKBgFOjTQl1lvMJrj2SlwMzWa/cH0RchPjCN/qSUHLtYFJBzhKHwoAt\ngjVeO/tGuFbwiTwU/9MrVcTPvnbsEwF7rFIs9IPo60RfISloNpln1h9HzW2ylemd\nvFJopcjc+p/iEgelI02IRm8NHU+h4mqdtccCwHML2cN5ARr/obrTyUAJAoGBAKWq\nJTtRYhubVlAuNk/749+vE1mG4Kfqw775eskXQM+RpecKAAjq12n45J3mWP/lQrJH\nDMHJ5za/jmAQ/CNZQdbo+LsmYOzxw5qKhL0I0Gi/bqBzJerxxAAArlWCck/BvXc2\n62MAHn13hksEOWFofTBr0KXVlLBtH9AVdRn7hnw5AoGBAJg+N4O6aYWIGMHuNLu1\nSCwwOcDgzfUKtsAU3wFa9an8B9dgDfo82iUv31AiSau42+fe0cOHBAjlwCXNW4zS\nYH9Pb0f4tUpwYJYrrxfsjr/2+QmHOltsYwWTeI8XhYf6Pie7R8GbzElUPMNa5lsc\nA3cKX8gZqXk9Mb/Umxx5n4xt\n-----END PRIVATE KEY-----\n",
+  "client_email": "vision-agent-605@smartdocugen.iam.gserviceaccount.com",
+  "client_id": "106636293068743260441",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/vision-agent-605%40smartdocugen.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Smart DocuGen AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        
+        .auth-container { display: flex; width: 900px; height: 550px; background: #fff; box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-radius: 15px; overflow: hidden; }
+        
+        /* Left Side - Branding */
+        .auth-left { width: 50%; background: linear-gradient(135deg, rgba(0, 136, 204, 0.85), rgba(34, 34, 34, 0.95)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1080&auto=format&fit=crop') center/cover; color: #fff; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .auth-left h2 { font-size: 32px; margin-bottom: 15px; }
+        .auth-left p { font-size: 14px; color: #e0e0e0; line-height: 1.6; }
+        .back-home { margin-top: auto; text-decoration: none; color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .back-home:hover { color: #0088cc; }
+
+        /* Right Side - Form */
+        .auth-right { width: 50%; padding: 50px; display: flex; flex-direction: column; justify-content: center; }
+        .auth-right h3 { font-size: 28px; color: #222; margin-bottom: 5px; }
+        .auth-right p { font-size: 14px; color: #777; margin-bottom: 30px; }
+        
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
+        .input-group input { width: 100%; padding: 12px 15px 12px 40px; font-size: 14px; border: 1px solid #ddd; border-radius: 8px; outline: none; transition: 0.3s; }
+        .input-group input:focus { border-color: #0088cc; box-shadow: 0 0 5px rgba(0, 136, 204, 0.2); }
+        
+        .form-options { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 25px; }
+        .form-options label { color: #555; cursor: pointer; }
+        .form-options a { color: #0088cc; text-decoration: none; font-weight: 600; }
+        
+        .btn-submit { width: 100%; padding: 12px; background: #0088cc; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .btn-submit:hover { background: #006699; }
+        
+        .auth-footer { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
+        .auth-footer a { color: #0088cc; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-left">
+            <div style="font-size: 36px; margin-bottom: 20px; color: #0088cc;"><i class="fa-solid fa-file-signature"></i></div>
+            <h2>Welcome Back to Smart DocuGen AI</h2>
+            <p>Log in to continue transforming your documents with our advanced NLP and Artificial Intelligence engine.</p>
+            <a href="/" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </div>
+        
+        <div class="auth-right">
+            <h3>Sign In</h3>
+            <p>Please enter your credentials to access your account.</p>
+            
+            <!-- Updated Login Form for Backend -->
+            <form action="/login" method="POST">
+                {% if error %}
+        <p style="color: red; text-align: center; font-weight: 600; margin-bottom: 15px;">{{ error }}</p>
+    {% endif %}
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <!-- name="email" add kiya -->
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <!-- name="password" add kiya -->
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                
+                <div class="options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+            
+            <div class="auth-footer">
+                Don't have an account? <a href="/signup">Sign Up here</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
